@@ -1,5 +1,5 @@
-﻿# 💰 Calculadora de Propinas & División de Cuentas Equitativas
-
+﻿# Calculadora de Propinas & División de Cuentas Equitativas
+# Enlace en vivo: https://cesarleybamartinez-droid.github.io/calculadora-propinas/
 Aplicación web responsiva diseñada para calcular propinas sugeridas y dividir el total de una cuenta entre comensales en tiempo real, garantizando precisión matemática y prevención de errores de entrada.
 
 Desarrollada como parte de mi formación en ingeniería frontend utilizando tecnologías web estándar sin dependencias externas.
