@@ -96,4 +96,34 @@ test.describe('Pruebas E2E: Calculadora de Propinas y División Equitativa', () 
     await expect(html).not.toHaveAttribute('data-theme', 'dark');
   });
 
+  test('PWA: debe exponer un manifiesto instalable con íconos', async ({ page, request }) => {
+    await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', 'manifest.json');
+
+    const response = await request.get('/manifest.json');
+    expect(response.ok()).toBeTruthy();
+    const manifest = await response.json();
+    expect(manifest.short_name).toBe('Propinas');
+    expect(manifest.display).toBe('standalone');
+    expect(manifest.icons.some((icon) => icon.sizes === '512x512' && icon.purpose === 'maskable')).toBeTruthy();
+  });
+
+  test('PWA: debe abrir y calcular propinas sin conexión a internet', async ({ page, context }) => {
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready;
+      if (!navigator.serviceWorker.controller) {
+        await new Promise((resolve) => navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true }));
+      }
+    });
+
+    await context.setOffline(true);
+    await page.reload();
+
+    await page.locator('#bill-amount').fill('100');
+    await page.locator('button.btn-tip', { hasText: '15%' }).click();
+    await page.locator('#people-count').fill('2');
+    await expect(page.locator('#person-share-display')).toContainText('57.50');
+
+    await context.setOffline(false);
+  });
+
 });
